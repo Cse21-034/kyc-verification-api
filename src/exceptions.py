@@ -107,3 +107,34 @@ class ApiKeyInvalidError(ApiKeyError):
 class ApiKeySignatureError(ApiKeyError):
     def __init__(self, message: str = "Request signature verification failed"):
         super().__init__(status_code=401, detail=message)
+
+
+# Verification session exceptions
+class VerificationSessionError(HTTPException):
+    pass
+
+class VerificationSessionNotFoundError(VerificationSessionError):
+    def __init__(self):
+        super().__init__(status_code=404, detail="Verification session not found or does not belong to this account")
+
+class SessionExpiredError(VerificationSessionError):
+    def __init__(self):
+        super().__init__(status_code=410, detail="Verification session has expired")
+
+class SessionAlreadySubmittedError(VerificationSessionError):
+    def __init__(self):
+        super().__init__(status_code=409, detail="Verification session has already been submitted")
+
+class SessionNotReadyError(VerificationSessionError):
+    def __init__(self, message: str):
+        super().__init__(status_code=422, detail=message)
+
+
+# Verification record exceptions
+class VerificationError(HTTPException):
+    pass
+
+class VerificationNotFoundError(VerificationError):
+    def __init__(self, verification_id=None):
+        msg = "Verification not found" if verification_id is None else f"Verification {verification_id} not found"
+        super().__init__(status_code=404, detail=msg)

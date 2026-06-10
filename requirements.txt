@@ -28,3 +28,19 @@ torchvision
 
 # KYC SaaS additions (Phase 0)
 # python-dateutil  # not needed — timedelta(days=150) used instead of relativedelta
+
+# KYC SaaS additions (Phase 1 — verification engine)
+#
+# OCR: pytesseract is a thin Python wrapper; the Tesseract binary must be
+# installed separately (apt install tesseract-ocr / brew install tesseract).
+# PaddleOCR is an alternative but ~1 GB heavier — not added here.
+pytesseract
+#
+# Face matching: face-recognition wraps dlib.  dlib requires cmake + a C++
+# compiler at install time.  On systems where it can't build, the service
+# automatically falls back to the deterministic mock (no crash).
+face-recognition
+#
+# MRZ: self-contained regex+checksum parser is built-in (see ocr.py).
+# passporteye can be substituted if you need a battle-tested MRZ library:
+# passporteye
